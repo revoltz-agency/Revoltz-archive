@@ -1187,7 +1187,13 @@ html.faq-enhanced .story-faq details[open]>p{max-height:none;opacity:1;overflow:
   .page .nav-link{flex:0 0 44px;width:44px;min-inline-size:44px;min-block-size:44px;padding:0;font-size:.64rem;letter-spacing:0;white-space:nowrap;overflow:visible}
   .page .nav-link span{white-space:nowrap;transform:scaleX(.72)}
   .page [id]{scroll-margin-top:calc(var(--sticky-header-height,72px) + 24px)}
-  .opening-overlay{padding:22px 18px 18px}
+  /* Keep the copy above the fallback gradient and clear of the bottom edge. */
+  .opening-overlay{
+    position:relative;z-index:1;padding:16px 18px 28px;
+    background:linear-gradient(180deg,#071018d9,#071018fa);color:#fff;
+  }
+  .opening-scroll{color:#d4ff91;text-decoration:underline;text-underline-offset:4px}
+  .opening-scroll span{color:inherit}
   .opening-overlay p{max-width:34ch;margin-inline:auto;line-height:1.35;text-wrap:balance}
   #ambience-toggle{right:18px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 76px);box-shadow:0 10px 26px rgba(0,0,0,.34)}
   body.scene-active .page section.sec[data-cam]{padding-top:calc(clamp(210px,46svh,390px) + 28px);padding-bottom:calc(140px + env(safe-area-inset-bottom))}
@@ -1346,7 +1352,7 @@ html.faq-enhanced .story-faq details[open]>p{max-height:none;opacity:1;overflow:
 <section class="sec story-section" id="how-it-works" data-cam="3" aria-labelledby="steps-title">
   <div class="story-panel">
     <p class="chapter-label" data-rv="fade">Floor 02 / ClinicTap</p>
-    <h2 id="steps-title" class="display h-sec" data-rv="up">Let patients book appointments online.</h2>
+    <h2 id="steps-title" class="display h-sec" data-rv="up">Let patients request appointments online.</h2>
     <p class="story-lead" data-rv="up">Patients review services and fees, choose a doctor and request a time online. The clinic confirms the appointment after staff review the request.</p>
     <ol class="story-steps">
       <li data-rv="up"><h3>Reception and services</h3><p>Patients open the booking link and see services, fees and open times.</p></li>
